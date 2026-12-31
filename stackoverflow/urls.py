@@ -4,7 +4,7 @@ from django.urls import path
 
 
 def home(request):
-    return HttpResponse("<h1>Stack Overflow Clone – Coming Soon</h1>")
+    return HttpResponse("<h1>Stack Overflow Clone – Starting Soon</h1>")
 
 
 urlpatterns = [
