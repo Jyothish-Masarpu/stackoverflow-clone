@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Stack Overflow Clone{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'home' %}" class="nav-brand" title="Stack Overflow">
+                <img src="{% static 'images/logo.svg' %}" alt="" class="brand-icon">
+                <strong>Stack Overflow</strong>
+            </a>
+
+            <form class="nav-search" method="get" action="{% url 'home' %}">
+                <img src="{% static 'images/search.svg' %}" alt="" class="search-icon">
+                <input type="search" name="q" placeholder="Search..." aria-label="Search questions">
+            </form>
+
+            <nav class="nav-actions">
+                {% if user.is_authenticated %}
+                <a href="#" class="nav-user" title="{{ user.username }}">
+                    <span class="user-avatar">{{ user.username|slice:":1"|upper }}</span>
+                    <span>{{ user.username }}</span>
+                </a>
+                <form method="post" action="{% url 'logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline" title="Log out">Log out</button>
+                </form>
+                {% else %}
+                <a href="{% url 'login' %}" class="btn btn-outline" title="Log in">Log in</a>
+                <a href="{% url 'register' %}" class="btn btn-primary" title="Sign up">Sign up</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    {% block main_layout %}
+    <div class="page-layout">
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="{% url 'home' %}" class="sidebar-link active" title="Home">
+                    <img src="{% static 'images/home.svg' %}" alt="" class="sidebar-icon">
+                    <span>Home</span>
+                </a>
+                <a href="{% url 'home' %}" class="sidebar-link" title="Questions">
+                    <img src="{% static 'images/questions.svg' %}" alt="" class="sidebar-icon">
+                    <span>Questions</span>
+                </a>
+                <a href="#" class="sidebar-link" title="Tags">
+                    <img src="{% static 'images/tags.svg' %}" alt="" class="sidebar-icon">
+                    <span>Tags</span>
+                </a>
+                <a href="#" class="sidebar-link" title="Users">
+                    <img src="{% static 'images/users.svg' %}" alt="" class="sidebar-icon">
+                    <span>Users</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    {% endblock %}
+</body>
+
+</html>
